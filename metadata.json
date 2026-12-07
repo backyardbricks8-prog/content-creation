@@ -1,0 +1,6 @@
+{
+  "name": "Falcon Media Agency",
+  "description": "Creative strategies, powerful digital experiences, and measurable growth for ambitious brands.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
