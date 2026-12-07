@@ -5,14 +5,14 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { WHY_US_POINTS } from '@/lib/data';
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function WhyUsSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
+
+    gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
       gsap.from('.why-card', {

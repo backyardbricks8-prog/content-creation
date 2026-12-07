@@ -7,8 +7,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
 import { PROCESS_STEPS } from '@/lib/data';
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function ProcessSection({ showDetailLink = true }: { showDetailLink?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -16,6 +14,8 @@ export default function ProcessSection({ showDetailLink = true }: { showDetailLi
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
+
+    gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
       gsap.from('.process-step-btn', {
